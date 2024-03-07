@@ -17,7 +17,7 @@ else
 endif
 
 github_pages_version := $(shell git describe --tags --always --dirty)
-github_pages_build_time := $(shell date --iso-8601=seconds)
+github_pages_build_time := $(shell date -u +%FT%TZ)
 
 .PHONY : generate-version
 generate-version:
