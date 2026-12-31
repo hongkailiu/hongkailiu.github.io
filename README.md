@@ -1,14 +1,9 @@
-# hongkailiu.github.io
+# hongkailiu.github.io — built site for hliu.ca
 
-This repo holds the build of [home-astro](https://github.com/hongkailiu/test-nodejs/tree/master/home-astro) — the Astro rebuild of hliu.ca (source in [test-nodejs](https://github.com/hongkailiu/test-nodejs)).
+This branch (`pages`) is the **built static site** for [hliu.ca](https://www.hliu.ca), served by GitHub Pages. Do not edit anything here by hand — everything except a couple of branch-level housekeeping files is replaced by each release.
 
-Built and deployed manually from `home-astro/` in that repo:
-
-```bash
-make build        # npm install + astro build into docs/
-make pre-release  # clone this repo, copy docs/ here, commit, regenerate version.json
-make release      # push
-```
-
-`version.json` here records the build provenance; the site itself is fully static.
-`home-ng/` (Angular, the previous source) is kept in test-nodejs for reference.
+- **Source:** `master` in this repo (same repo, default branch) — an Astro site, migrated 2026-12-31 from `test-nodejs/home-astro` via `git subtree split`, history preserved.
+- **How it's built & published:** `make build` (stamps `version.json` from `git describe`) → `make release` (syncs `dist/` onto a worktree of this branch, commits, pushes).
+- **Ledger:** `git log pages` is the deployment history — one commit per release.
+- **Provenance:** `version.json` records the build version (`git describe`) and UTC build time.
+- This file is excluded from the build sync (as is `.gitignore`); the release never touches it.
