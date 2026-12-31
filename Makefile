@@ -1,4 +1,4 @@
-### home-astro: build & release hliu.ca (successor to home-ng)
+### hliu.ca: build & release (master = source, pages = published site)
 
 .PHONY : clean
 clean:
@@ -21,28 +21,39 @@ build: clean
 	printf '{"version": "%s", "builtAt": "%s"}\n' "$(BUILD_VERSION)" "$(BUILD_AT)" > ./dist/version.json
 	cat ./dist/version.json
 
-TARGET_FOLDER := /tmp/hongkailiu.github.io-local
+### release machinery: sync dist/ onto a worktree of the pages branch
+pages_branch := pages
+pages_dir ?= $(abspath ../hongkailiu.github.io-pages)
 
-### checking diff before release
+.PHONY : pages-worktree
+pages-worktree:
+	@if [ ! -e "$(pages_dir)" ]; then \
+		echo "creating pages worktree at $(pages_dir)"; \
+		git worktree add -b $(pages_branch) "$(pages_dir)" origin/$(pages_branch); \
+	else \
+		echo "pages worktree exists at $(pages_dir)"; \
+	fi
+	@git -C "$(pages_dir)" status -sb
+
+### build, sync dist/ onto pages, commit (does NOT push)
 .PHONY : pre-release
-pre-release: build
-	echo "TARGET_FOLDER: $(TARGET_FOLDER)"
-	rm -rfv "$(TARGET_FOLDER)"
-	git clone git@github.com:hongkailiu/hongkailiu.github.io.git "$(TARGET_FOLDER)"
-	rm -rfv "$(TARGET_FOLDER)"/*
-	cp -rv ./dist/. "$(TARGET_FOLDER)"
-	git -C "$(TARGET_FOLDER)" checkout README.md
-	git -C "$(TARGET_FOLDER)" checkout CNAME
-	git -C "$(TARGET_FOLDER)" add .
-	git -C "$(TARGET_FOLDER)" status -s
-	test -n "$$(git -C "$(TARGET_FOLDER)" status -s)"
-	git -C "$(TARGET_FOLDER)" commit -m "$$(git log --oneline -1)"
-	git -C "$(TARGET_FOLDER)" --no-pager log -3
+pre-release: build pages-worktree
+	git -C "$(pages_dir)" fetch origin $(pages_branch)
+	git -C "$(pages_dir)" reset --hard origin/$(pages_branch)
+	rsync -a --delete --exclude '.git' --exclude '.gitignore' --exclude 'README.md' ./dist/ "$(pages_dir)/"
+	git -C "$(pages_dir)" add -A
+	git -C "$(pages_dir)" status -s
+	@if git -C "$(pages_dir)" diff --cached --quiet; then \
+		echo "no changes to publish"; \
+	else \
+		git -C "$(pages_dir)" commit -m "$$(git log --oneline -1)" -m "Release build of $$(git describe --tags --always --dirty)."; \
+		git -C "$(pages_dir)" --no-pager log -3; \
+	fi
 
-### release
+### pre-release, then push pages (i.e. deploy)
 .PHONY : release
-release:
-	git -C "$(TARGET_FOLDER)" push
+release: pre-release
+	git -C "$(pages_dir)" push origin $(pages_branch)
 
 .PHONY : smoke
 smoke: build
