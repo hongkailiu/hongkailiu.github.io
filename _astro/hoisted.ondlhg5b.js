@@ -1,0 +1,1 @@
+import"./hoisted.Bfi4q7sE.js";const r=[108,105,117,104,107,97,105,64,103,109,97,105,108,46,99,111,109],c=String.fromCharCode(...r);document.querySelectorAll(".email-card").forEach(o=>{o.addEventListener("click",()=>{window.location.href="mailto:"+c})});

@@ -1,0 +1,1 @@
+const e=document.querySelector(".lang-dropdown");e&&(document.addEventListener("click",n=>{e.contains(n.target)||(e.open=!1)}),document.addEventListener("keydown",n=>{n.key==="Escape"&&(e.open=!1)}));
