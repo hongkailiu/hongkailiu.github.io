@@ -34,4 +34,3 @@ make smoke        # pre-flight checks: asset hashes, no plaintext email, locales
 - Email address is never in plaintext: `gmail.png` image + JS-assembled mailto.
 - Asset paths under `/assets/` are frozen (external deep links) — keep byte-identical.
 - `public/` is copied verbatim into every build (`.nojekyll`, `404.html`, `assets/`, `favicon.ico`, `CNAME`) — anything there ends up on `pages` after a release.
-- Design docs: `2026-12-30-hliu-ca-redesign-{design,plan}.md` (site) and `2026-12-31-hliu-ca-pages-repo-migration.md` (repo migration), under `/Users/hongkliu/repo/hongkailiu/notes/ideas/`.
