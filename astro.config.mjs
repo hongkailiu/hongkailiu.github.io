@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  outDir: './docs',
+  outDir: './dist',
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'zh'],

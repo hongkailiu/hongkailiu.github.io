@@ -7,7 +7,7 @@ hliu.ca rebuild — static Astro site (apple.com-inspired, bilingual en/zh). Suc
 ```bash
 npm install
 npm run dev       # local server
-npm run build     # static output in docs/
+npm run build     # static output in dist/
 make smoke        # build + verification sweep (asset hashes, no-plaintext email, locales)
 ```
 
@@ -15,7 +15,7 @@ make smoke        # build + verification sweep (asset hashes, no-plaintext email
 
 ```bash
 make build        # npm install + astro build, stamps build-version/build-at meta
-make pre-release  # clones hongkailiu.github.io, copies docs/, commits (does NOT push)
+make pre-release  # clones hongkailiu.github.io, copies dist/, commits (does NOT push)
 make release      # git push the pages repo
 ```
 

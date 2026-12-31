@@ -2,7 +2,7 @@
 
 .PHONY : clean
 clean:
-	rm -rfv ./docs
+	rm -rfv ./dist
 
 git_describe := $(shell git describe --tags --always --dirty)
 build_time := $(shell date -u +%FT%TZ)
@@ -18,8 +18,8 @@ build: clean
 	echo "built at $(BUILD_AT)"
 	$(npm_cmd)
 	npm run build
-	printf '{"version": "%s", "builtAt": "%s"}\n' "$(BUILD_VERSION)" "$(BUILD_AT)" > ./docs/version.json
-	cat ./docs/version.json
+	printf '{"version": "%s", "builtAt": "%s"}\n' "$(BUILD_VERSION)" "$(BUILD_AT)" > ./dist/version.json
+	cat ./dist/version.json
 
 TARGET_FOLDER := /tmp/hongkailiu.github.io-local
 
@@ -30,7 +30,7 @@ pre-release: build
 	rm -rfv "$(TARGET_FOLDER)"
 	git clone git@github.com:hongkailiu/hongkailiu.github.io.git "$(TARGET_FOLDER)"
 	rm -rfv "$(TARGET_FOLDER)"/*
-	cp -rv ./docs/. "$(TARGET_FOLDER)"
+	cp -rv ./dist/. "$(TARGET_FOLDER)"
 	git -C "$(TARGET_FOLDER)" checkout README.md
 	git -C "$(TARGET_FOLDER)" checkout CNAME
 	git -C "$(TARGET_FOLDER)" add .
@@ -46,16 +46,16 @@ release:
 
 .PHONY : smoke
 smoke: build
-	@echo "--- frozen asset paths:" && cd docs/assets && md5 -r $$(find . -type f) | sort | head
-	@echo "--- no plaintext email:" && ! grep -ri 'liuhkai@gmail' docs/
+	@echo "--- frozen asset paths:" && cd dist/assets && md5 -r $$(find . -type f) | sort | head
+	@echo "--- no plaintext email:" && ! grep -ri 'liuhkai@gmail' dist/
 	@echo "--- stray hexes outside tokens:" && (grep -rnoE '#[0-9a-fA-F]{3,8}\b' src/ | grep -v 'styles/global.css' || true)
-	@echo "--- locales:" && test -f docs/zh/index.html && grep -q '主页' docs/zh/index.html && test -f docs/zh/contact/index.html
-	@echo "--- segmented control:" && grep -q 'aria-current="page"' docs/en/index.html
+	@echo "--- locales:" && test -f dist/zh/index.html && grep -q '主页' dist/zh/index.html && test -f dist/zh/contact/index.html
+	@echo "--- segmented control:" && grep -q 'aria-current="page"' dist/en/index.html
 
 PREVIEW_PORT ?= 4321
 PREVIEW_PID := /tmp/home-astro-preview.pid
 
-### local preview of the built site (docs/)
+### local preview of the built site (dist/)
 .PHONY : serve
 serve: build
 	@if [ -f $(PREVIEW_PID) ] && kill -0 $$(cat $(PREVIEW_PID)) 2>/dev/null; then \
@@ -63,7 +63,7 @@ serve: build
 	else \
 		nohup npx astro preview --port $(PREVIEW_PORT) --host 127.0.0.1 > /tmp/home-astro-preview.log 2>&1 & echo $$! > $(PREVIEW_PID); \
 		sleep 2; \
-		echo "serving docs/ at http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$(cat $(PREVIEW_PID)))"; \
+		echo "serving dist/ at http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$(cat $(PREVIEW_PID)))"; \
 		echo "stop with: make serve-stop"; \
 	fi
 
