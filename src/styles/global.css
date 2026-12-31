@@ -76,6 +76,8 @@ a { color: var(--accent); }
   z-index: 20;
 }
 .nav {
+  position: relative;
+  z-index: 2;
   background: var(--nav-bg);
   -webkit-backdrop-filter: blur(12px) saturate(180%);
   backdrop-filter: blur(12px) saturate(180%);
