@@ -31,6 +31,7 @@ make smoke        # pre-flight checks: asset hashes, no plaintext email, locales
 
 ## Notes
 
+- Releases publish `dist/` onto a **persistent sibling worktree** of `pages` (`../hongkailiu.github.io-pages`, override with `make pages_dir=<path>`) — not a temp folder and not a re-clone. The worktree shares this repo's object store (near-zero disk), is reset to `origin/pages` on every release (nothing stale can leak in), is inspectable (`git -C ../hongkailiu.github.io-pages log --oneline` shows the ledger), and is disposable (`git worktree remove ../hongkailiu.github.io-pages` — recreated by `make pages-worktree`). `.git`, `.gitignore` and `README.md` are excluded from the sync so they survive every release.
 - Email address is never in plaintext: `gmail.png` image + JS-assembled mailto.
 - Asset paths under `/assets/` are frozen (external deep links) — keep byte-identical.
 - `public/` is copied verbatim into every build (`.nojekyll`, `404.html`, `assets/`, `favicon.ico`, `CNAME`) — anything there ends up on `pages` after a release.
