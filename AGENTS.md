@@ -72,6 +72,17 @@ For visual changes, use `make serve` and check both locales.
   `<meta name="build-version">` tag; `dev` is the fallback under `npm run dev`.
 - Asset references are absolute (`/assets/...`).
 
+## Dependency overrides (temporary)
+
+`package.json` carries an `overrides` block forcing `css-select@^7.0.0`,
+`css-what@^8.1.0`, `domutils@^4.1.2`. **It is a bridge, not a fix.**
+Reason: `astro@7.5.6 → svgo@4.1.0` pins `css-select@^6.0.0`, which is
+what pulls in the flagged `css-what@7` / `domutils@3`. Delete the whole
+`overrides` block (and the adjacent `//overrides-note` key) once svgo
+supports `css-select@^7` or astro ships an svgo that does; then confirm
+`npm audit` still reports 0 vulnerabilities. If a Dependabot PR bumps
+`astro` or `svgo`, check whether the overrides can go before merging it.
+
 ## Commits
 
 - Work lands on `master`; keep commits small and scoped.
