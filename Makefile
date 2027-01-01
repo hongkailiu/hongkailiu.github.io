@@ -1,5 +1,9 @@
 ### hliu.ca: build & release (master = source, pages = published site)
 
+# base64-encoded guard pattern for the no-plaintext smoke check;
+# kept encoded so the literal string never appears in this repo
+guard_email_b64 := bGl1aGthaUBnbWFpbA==
+
 .PHONY : clean
 clean:
 	rm -rfv ./dist
@@ -58,7 +62,7 @@ release: pre-release
 .PHONY : smoke
 smoke: build
 	@echo "--- frozen asset paths:" && cd dist/assets && md5 -r $$(find . -type f) | sort | head
-	@echo "--- no plaintext email:" && ! grep -ri 'li[u]hkai@gmail' dist/
+	@echo "--- no plaintext email:" && ! grep -ri "$$(printf '%s' '$(guard_email_b64)' | base64 -d)" dist/
 	@echo "--- stray hexes outside tokens:" && (grep -rnoE '#[0-9a-fA-F]{3,8}\b' src/ | grep -v 'styles/global.css' || true)
 	@echo "--- locales:" && test -f dist/zh/index.html && grep -q '主页' dist/zh/index.html && test -f dist/zh/contact/index.html
 	@echo "--- segmented control:" && grep -q 'aria-current="page"' dist/en/index.html
