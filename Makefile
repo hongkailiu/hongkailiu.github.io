@@ -65,32 +65,45 @@ smoke: build
 
 PREVIEW_PORT ?= 4321
 PREVIEW_PID := /tmp/home-astro-preview.pid
+# match the actual node server (astro.mjs), not the short-lived npx wrapper
+PREVIEW_MATCH := astro\.mjs preview.*--port $(PREVIEW_PORT)
 
 ### local preview of the built site (dist/)
 .PHONY : serve
 serve: build
-	@if [ -f $(PREVIEW_PID) ] && kill -0 $$(cat $(PREVIEW_PID)) 2>/dev/null; then \
-		echo "already serving on http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$(cat $(PREVIEW_PID)))"; \
+	@if pids=$$(pgrep -f '$(PREVIEW_MATCH)'); then \
+		echo "$$pids" > $(PREVIEW_PID); \
+		echo "already serving on http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$pids)"; \
 	else \
-		nohup npx astro preview --port $(PREVIEW_PORT) --host 127.0.0.1 > /tmp/home-astro-preview.log 2>&1 & echo $$! > $(PREVIEW_PID); \
+		nohup npx astro preview --port $(PREVIEW_PORT) --host 127.0.0.1 > /tmp/home-astro-preview.log 2>&1 & \
 		sleep 2; \
-		echo "serving dist/ at http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$(cat $(PREVIEW_PID)))"; \
-		echo "stop with: make serve-stop"; \
+		if pids=$$(pgrep -f '$(PREVIEW_MATCH)'); then \
+			echo "$$pids" > $(PREVIEW_PID); \
+			echo "serving dist/ at http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$pids)"; \
+			echo "stop with: make serve-stop"; \
+		else \
+			echo "preview failed to start; see /tmp/home-astro-preview.log"; \
+			rm -f $(PREVIEW_PID); \
+			exit 1; \
+		fi; \
 	fi
 
 .PHONY : serve-status
 serve-status:
-	@if [ -f $(PREVIEW_PID) ] && kill -0 $$(cat $(PREVIEW_PID)) 2>/dev/null; then \
-		echo "running on http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$(cat $(PREVIEW_PID)))"; \
+	@if pids=$$(pgrep -f '$(PREVIEW_MATCH)'); then \
+		echo "$$pids" > $(PREVIEW_PID); \
+		echo "running on http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$pids)"; \
 	else \
+		rm -f $(PREVIEW_PID); \
 		echo "not running"; \
 	fi
 
 .PHONY : serve-stop
 serve-stop:
-	@if [ -f $(PREVIEW_PID) ]; then \
-		if kill -0 $$(cat $(PREVIEW_PID)) 2>/dev/null; then kill $$(cat $(PREVIEW_PID)) && echo "stopped pid $$(cat $(PREVIEW_PID))"; else echo "stale pid file, removing"; fi; \
-		rm -f $(PREVIEW_PID); \
+	@pids=$$(pgrep -f '$(PREVIEW_MATCH)'); \
+	if [ -n "$$pids" ]; then \
+		kill $$pids && echo "stopped pid $$pids"; \
 	else \
-		pkill -f "astro preview" && echo "stopped any astro preview processes" || echo "not running"; \
-	fi
+		echo "not running"; \
+	fi; \
+	rm -f $(PREVIEW_PID)
