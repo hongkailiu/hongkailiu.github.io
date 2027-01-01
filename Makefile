@@ -58,7 +58,7 @@ release: pre-release
 .PHONY : smoke
 smoke: build
 	@echo "--- frozen asset paths:" && cd dist/assets && md5 -r $$(find . -type f) | sort | head
-	@echo "--- no plaintext email:" && ! grep -ri 'liuhkai@gmail' dist/
+	@echo "--- no plaintext email:" && ! grep -ri 'li[u]hkai@gmail' dist/
 	@echo "--- stray hexes outside tokens:" && (grep -rnoE '#[0-9a-fA-F]{3,8}\b' src/ | grep -v 'styles/global.css' || true)
 	@echo "--- locales:" && test -f dist/zh/index.html && grep -q '主页' dist/zh/index.html && test -f dist/zh/contact/index.html
 	@echo "--- segmented control:" && grep -q 'aria-current="page"' dist/en/index.html

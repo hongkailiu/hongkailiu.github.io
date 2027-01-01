@@ -54,6 +54,8 @@ For visual changes, use `make serve` and check both locales.
   both `en` and `zh`. Never hardcode copy in a page or component.
 - **No plaintext email.** The address is a `gmail.png` image plus a
   JS-assembled mailto. Keep it that way (`make smoke` greps for it).
+  The smoke pattern is deliberately non-contiguous (`li[u]hkai@gmail`) so
+  this repo never contains the contiguous string — keep it that way.
 - **`/assets/` paths are frozen.** External deep links point at
   `public/assets/...`; never rename, move or re-encode those files.
 - **CSS via design tokens only.** Colors come from the custom properties in
