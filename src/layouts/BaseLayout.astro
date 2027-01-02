@@ -9,6 +9,10 @@ const { lang, title = 'Hongkai Liu' } = Astro.props;
 const t = ui[lang];
 const buildVersion = process.env.BUILD_VERSION ?? 'dev';
 const buildAt = process.env.BUILD_AT ?? 'dev';
+const description = t.siteDescription;
+const canonical = `https://www.hliu.ca${Astro.url.pathname}`;
+const ogImage = 'https://www.hliu.ca/assets/i/p.jpg';
+const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_CA';
 ---
 <!doctype html>
 <html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
@@ -20,7 +24,19 @@ const buildAt = process.env.BUILD_AT ?? 'dev';
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="alternate" hreflang="en" href="https://www.hliu.ca/en/">
     <link rel="alternate" hreflang="zh-CN" href="https://www.hliu.ca/zh/">
-    <link rel="canonical" href={`https://www.hliu.ca${Astro.url.pathname}`}>
+    <link rel="canonical" href={canonical}>
+    <meta name="description" content={description}>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hongkai Liu">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonical}>
+    <meta property="og:image" content={ogImage}>
+    <meta property="og:locale" content={ogLocale}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={ogImage}>
     <title>{title}</title>
   </head>
   <body>

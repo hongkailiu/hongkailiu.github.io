@@ -17,6 +17,7 @@ export const ui = {
     footer: '© Hongkai Liu',
     langSwitch: 'EN',
     skipToContent: 'Skip to content',
+    siteDescription: 'Hongkai Liu — software engineer in Montreal. Resume, publications, GitHub, and how to get in touch.',
     views: 'Views',
     // WeChat card renders on the zh page only; strings live here per the bilingual convention.
     wechatAriaLabel: 'View my WeChat QR code',
@@ -45,6 +46,7 @@ export const ui = {
     langSwitch: '中文',
     // New string (not in zh.json).
     skipToContent: '跳至内容',
+    siteDescription: '刘宏凯 — 蒙特利尔软件工程师。简历、论文、GitHub 以及联系方式。',
     views: '视图',
     // WeChat card renders on the zh page only; strings live here per the bilingual convention.
     wechatAriaLabel: '查看我的微信二维码',
