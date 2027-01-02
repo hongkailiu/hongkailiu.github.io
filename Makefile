@@ -68,46 +68,32 @@ smoke: build
 	@echo "--- segmented control:" && grep -q 'aria-current="page"' dist/en/index.html
 
 PREVIEW_PORT ?= 4321
-PREVIEW_PID := /tmp/home-astro-preview.pid
-# match the actual node server (astro.mjs), not the short-lived npx wrapper
-PREVIEW_MATCH := astro\.mjs preview.*--port $(PREVIEW_PORT)
 
 ### local preview of the built site (dist/)
 .PHONY : serve
 serve: build
-	@if pids=$$(pgrep -f '$(PREVIEW_MATCH)'); then \
-		echo "$$pids" > $(PREVIEW_PID); \
-		echo "already serving on http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$pids)"; \
+	@status=$$(npx astro preview status 2>&1); \
+	if echo "$$status" | grep -q "No preview server is running"; then \
+		ASTRO_PREVIEW_BACKGROUND=1 npx astro preview --background --port $(PREVIEW_PORT) --host 127.0.0.1; \
+		status=$$(npx astro preview status 2>&1); \
+	fi; \
+	if echo "$$status" | grep -Fq "http://127.0.0.1:$(PREVIEW_PORT)"; then \
+		echo "serving dist/ at http://127.0.0.1:$(PREVIEW_PORT)/"; \
+		echo "stop with: make serve-stop"; \
 	else \
-		nohup npx astro preview --port $(PREVIEW_PORT) --host 127.0.0.1 > /tmp/home-astro-preview.log 2>&1 & \
-		sleep 2; \
-		if pids=$$(pgrep -f '$(PREVIEW_MATCH)'); then \
-			echo "$$pids" > $(PREVIEW_PID); \
-			echo "serving dist/ at http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$pids)"; \
-			echo "stop with: make serve-stop"; \
-		else \
-			echo "preview failed to start; see /tmp/home-astro-preview.log"; \
-			rm -f $(PREVIEW_PID); \
-			exit 1; \
-		fi; \
+		echo "preview did not start on port $(PREVIEW_PORT): $$status"; \
+		exit 1; \
 	fi
 
 .PHONY : serve-status
 serve-status:
-	@if pids=$$(pgrep -f '$(PREVIEW_MATCH)'); then \
-		echo "$$pids" > $(PREVIEW_PID); \
-		echo "running on http://127.0.0.1:$(PREVIEW_PORT)/ (pid $$pids)"; \
-	else \
-		rm -f $(PREVIEW_PID); \
-		echo "not running"; \
-	fi
+	@npx astro preview status
 
 .PHONY : serve-stop
 serve-stop:
-	@pids=$$(pgrep -f '$(PREVIEW_MATCH)'); \
-	if [ -n "$$pids" ]; then \
-		kill $$pids && echo "stopped pid $$pids"; \
-	else \
+	@status=$$(npx astro preview status 2>&1); \
+	if echo "$$status" | grep -q "No preview server is running"; then \
 		echo "not running"; \
+	else \
+		npx astro preview stop; \
 	fi; \
-	rm -f $(PREVIEW_PID)
