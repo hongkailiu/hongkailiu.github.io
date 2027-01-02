@@ -77,7 +77,7 @@ serve: build
 		ASTRO_PREVIEW_BACKGROUND=1 npx astro preview --background --port $(PREVIEW_PORT) --host 127.0.0.1; \
 		status=$$(npx astro preview status 2>&1); \
 	fi; \
-	if echo "$$status" | grep -Fq "http://127.0.0.1:$(PREVIEW_PORT)"; then \
+	if echo "$$status" | grep -Eq "http://127\.0\.0\.1:$(PREVIEW_PORT)([^0-9]|$$)"; then \
 		echo "serving dist/ at http://127.0.0.1:$(PREVIEW_PORT)/"; \
 		echo "stop with: make serve-stop"; \
 	else \
