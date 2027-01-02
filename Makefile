@@ -108,4 +108,4 @@ serve-stop:
 		echo "not running"; \
 	else \
 		npx astro preview stop; \
-	fi; \
+	fi
