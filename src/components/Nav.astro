@@ -14,6 +14,9 @@ const zhPath = Astro.url.pathname.replace(/^\/(en|zh)/, '/zh') || '/zh/';
 <header class="nav">
   <div class="nav-inner">
     <a class="nav-name" href={`/${lang}/`}>{name}</a>
+    <a class="github-pill" href="https://github.com/hongkailiu/hongkailiu.github.io" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/i/github-icon.png" alt="" aria-hidden="true">{t.github}
+    </a>
     <details class="lang-dropdown">
       <summary class="lang-pill" aria-label="Select language"><img src={flag} alt={flagAlt} style="height: 14px; width: auto;">{pillLabel}</summary>
       <div class="lang-menu" role="menu">
