@@ -127,6 +127,10 @@ a { color: var(--accent); }
 .github-pill:hover { color: var(--text); border-color: var(--accent); }
 .lang-pill:hover { color: var(--text); border-color: var(--accent); }
 
+@media (prefers-color-scheme: dark) {
+  .github-pill img { filter: invert(1); }
+}
+
 .segmented {
   display: inline-flex;
   background: var(--control-bg);
