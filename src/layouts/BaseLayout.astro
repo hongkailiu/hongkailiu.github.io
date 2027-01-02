@@ -13,6 +13,19 @@ const description = t.siteDescription;
 const canonical = `https://www.hliu.ca${Astro.url.pathname}`;
 const ogImage = 'https://www.hliu.ca/assets/i/p.jpg';
 const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_CA';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Hongkai Liu',
+  alternateName: '刘宏凯',
+  url: 'https://www.hliu.ca/',
+  image: ogImage,
+  sameAs: [
+    'https://github.com/hongkailiu',
+    'https://www.linkedin.com/in/hongkailiu',
+    'https://www.facebook.com/hongkailiu',
+  ],
+};
 ---
 <!doctype html>
 <html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
@@ -37,6 +50,7 @@ const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_CA';
     <meta name="twitter:title" content={title}>
     <meta name="twitter:description" content={description}>
     <meta name="twitter:image" content={ogImage}>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
     <title>{title}</title>
   </head>
   <body>
