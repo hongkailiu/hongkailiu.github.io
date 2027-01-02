@@ -44,7 +44,7 @@ pages-worktree:
 pre-release: build pages-worktree
 	git -C "$(pages_dir)" fetch origin $(pages_branch)
 	git -C "$(pages_dir)" reset --hard origin/$(pages_branch)
-	rsync -a --delete --exclude '.git' --exclude '.gitignore' --exclude 'README.md' ./dist/ "$(pages_dir)/"
+	rsync -a --checksum --delete --exclude '.git' --exclude '.gitignore' --exclude 'README.md' ./dist/ "$(pages_dir)/"
 	git -C "$(pages_dir)" add -A
 	git -C "$(pages_dir)" status -s
 	@if git -C "$(pages_dir)" diff --cached --quiet; then \
