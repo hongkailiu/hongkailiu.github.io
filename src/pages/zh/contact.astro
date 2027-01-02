@@ -15,18 +15,18 @@ const t = ui.zh;
         <div class="card-title">邮箱</div>
         <span style="display: inline-block; background: var(--email-chip); border-radius: 8px; padding: 4px 8px; margin-top: 4px;"><img src="/assets/i/gmail.png" alt="Email address (image)" style="display: block; width: 128px; height: auto;"></span>
       </button>
-      <button class="card wechat-card" type="button" aria-label="查看我的微信二维码" style="cursor: pointer; border: 0; font: inherit; text-align: left;">
+      <button class="card wechat-card" type="button" aria-label={t.wechatAriaLabel} style="cursor: pointer; border: 0; font: inherit; text-align: left;">
         <span class="icon-chip contact-icon"><img src="/assets/i/wechat-icon.png" alt="" style="width: auto;"></span>
-        <div class="card-title">微信</div>
-        <div class="card-sub">扫码加我</div>
+        <div class="card-title">{t.wechatTitle}</div>
+        <div class="card-sub">{t.wechatSub}</div>
       </button>
     </div>
   </div>
 
   <div class="wechat-lightbox" hidden>
-    <div class="wechat-lightbox-inner" role="dialog" aria-modal="true" aria-label="微信二维码">
-      <img src="/assets/i/wechat-hongkailiu.png" alt="微信二维码" style="width: min(320px, 80vw); height: auto; border-radius: 12px;">
-      <p style="margin: 12px 0 0; font-size: 13px; opacity: 0.85;">扫码加我 on WeChat · 点击任意处关闭</p>
+    <div class="wechat-lightbox-inner" role="dialog" aria-modal="true" aria-label={t.wechatQrAlt}>
+      <img src="/assets/i/wechat-hongkailiu.png" alt={t.wechatQrAlt} style="width: min(320px, 80vw); height: auto; border-radius: 12px;">
+      <p style="margin: 12px 0 0; font-size: 13px; opacity: 0.85;">{t.wechatHint}</p>
     </div>
   </div>
   <script is:inline>

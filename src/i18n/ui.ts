@@ -18,6 +18,12 @@ export const ui = {
     langSwitch: 'EN',
     skipToContent: 'Skip to content',
     views: 'Views',
+    // WeChat card renders on the zh page only; strings live here per the bilingual convention.
+    wechatAriaLabel: 'View my WeChat QR code',
+    wechatTitle: 'WeChat',
+    wechatSub: 'Add me on WeChat',
+    wechatQrAlt: 'WeChat QR code',
+    wechatHint: 'Scan to add me on WeChat · click anywhere to close',
   },
   zh: {
     home: '主页',
@@ -40,6 +46,12 @@ export const ui = {
     // New string (not in zh.json).
     skipToContent: '跳至内容',
     views: '视图',
+    // WeChat card renders on the zh page only; strings live here per the bilingual convention.
+    wechatAriaLabel: '查看我的微信二维码',
+    wechatTitle: '微信',
+    wechatSub: '扫码加我',
+    wechatQrAlt: '微信二维码',
+    wechatHint: '扫码加我 on WeChat · 点击任意处关闭',
   },
 } as const;
 
