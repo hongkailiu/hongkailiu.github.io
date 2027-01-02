@@ -13,7 +13,12 @@ build_time := $(shell date -u +%FT%TZ)
 export ASTRO_TELEMETRY_DISABLED := 1
 export BUILD_VERSION := $(or $(BUILD_VERSION),$(git_describe))
 export BUILD_AT := $(build_time)
-npm_cmd := $(if $(filter true,$(CI)),npm ci,npm install)
+# install reproducibly from the committed lockfile; npm install rewrites it on this
+# machine (drops libc entries), dirtying the tree on every build. Use npm install
+# only when intentionally adding/removing/upgrading dependencies — then review and
+# commit the updated package.json and package-lock.json together; otherwise this
+# Makefile always uses npm ci.
+npm_cmd := npm ci
 
 ### build application
 .PHONY : build
