@@ -69,9 +69,19 @@ smoke: build
 
 PREVIEW_PORT ?= 4321
 
+### fail fast on a malformed PREVIEW_PORT (before spending time on build)
+.PHONY : check-preview-port
+check-preview-port:
+	@case "$(PREVIEW_PORT)" in \
+		''|*[!0-9]*) echo "PREVIEW_PORT must be an integer between 1 and 65535 (got '$(PREVIEW_PORT)')"; exit 2 ;; \
+	esac; \
+	if [ "$(PREVIEW_PORT)" -lt 1 ] || [ "$(PREVIEW_PORT)" -gt 65535 ]; then \
+		echo "PREVIEW_PORT must be an integer between 1 and 65535 (got '$(PREVIEW_PORT)')"; exit 2; \
+	fi
+
 ### local preview of the built site (dist/)
 .PHONY : serve
-serve: build
+serve: check-preview-port build
 	@status=$$(npx astro preview status 2>&1); \
 	if echo "$$status" | grep -q "No preview server is running"; then \
 		ASTRO_PREVIEW_BACKGROUND=1 npx astro preview --background --port $(PREVIEW_PORT) --host 127.0.0.1; \
@@ -82,6 +92,8 @@ serve: build
 		echo "stop with: make serve-stop"; \
 	else \
 		echo "preview did not start on port $(PREVIEW_PORT): $$status"; \
+		echo "the server's log: .astro/preview.log (or: npx astro preview logs):"; \
+		grep -iE "error|in use" .astro/preview.log 2>/dev/null | head -n 3 || true; \
 		exit 1; \
 	fi
 
